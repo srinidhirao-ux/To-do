@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow | Signup</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="signup">
+  <main class="auth-shell auth-shell-signup">
+    <section class="auth-panel form-panel">
+      <div class="panel-header">
+        <p class="eyebrow">Get started</p>
+        <h1>Create your account</h1>
+        <p class="subtle">Register once and keep your tasks synced in your browser.</p>
+      </div>
+
+      <div id="alertBox" class="alert hidden" role="alert" aria-live="polite"></div>
+
+      <form id="signupForm" class="auth-form" novalidate>
+        <label class="field">
+          <span>Full Name</span>
+          <input type="text" id="signupName" placeholder="Alex Morgan" required>
+          <small class="error-message" id="signupNameError"></small>
+        </label>
+
+        <label class="field">
+          <span>Email</span>
+          <input type="email" id="signupEmail" placeholder="you@example.com" required>
+          <small class="error-message" id="signupEmailError"></small>
+        </label>
+
+        <label class="field">
+          <span>Password</span>
+          <input type="password" id="signupPassword" placeholder="Minimum 6 characters" required>
+          <small class="error-message" id="signupPasswordError"></small>
+        </label>
+
+        <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+      </form>
+
+      <p class="auth-switch">
+        Already registered?
+        <a href="index.html">Back to login</a>
+      </p>
+    </section>
+
+    <section class="auth-panel accent-panel">
+      <div class="glass-card">
+        <p class="eyebrow">Why TaskFlow</p>
+        <h2>Plan days with less friction.</h2>
+        <ul class="benefit-list">
+          <li>Search tasks instantly</li>
+          <li>Toggle between light and dark themes</li>
+          <li>Organize tasks with drag and drop</li>
+          <li>Track status and due dates clearly</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

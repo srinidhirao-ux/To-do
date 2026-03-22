@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow | Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="dashboard">
+  <div class="dashboard-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark">TF</div>
+        <div>
+          <p class="eyebrow">Workspace</p>
+          <h1>TaskFlow</h1>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <p class="muted-label">Signed in as</p>
+        <h2 id="userName">User</h2>
+        <p id="userEmail" class="subtle">email@example.com</p>
+      </div>
+
+      <div class="sidebar-actions">
+        <button id="themeToggle" class="btn btn-secondary btn-block" type="button">Toggle Dark Mode</button>
+        <button id="logoutBtn" class="btn btn-ghost btn-block" type="button">Logout</button>
+      </div>
+
+      <div class="summary-card">
+        <h3>Progress</h3>
+        <div class="summary-grid">
+          <div>
+            <span id="totalTasks">0</span>
+            <small>Total</small>
+          </div>
+          <div>
+            <span id="completedTasks">0</span>
+            <small>Completed</small>
+          </div>
+          <div>
+            <span id="pendingTasks">0</span>
+            <small>Pending</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+      <header class="dashboard-header">
+        <div>
+          <p class="eyebrow">Task manager</p>
+          <h2>Your dashboard</h2>
+          <p class="subtle">Add, search, reorder, and complete your daily work.</p>
+        </div>
+        <div id="alertBox" class="alert hidden" role="alert" aria-live="polite"></div>
+      </header>
+
+      <section class="board-grid">
+        <article class="card form-card">
+          <div class="section-heading">
+            <h3 id="taskFormTitle">Create a task</h3>
+            <p class="subtle">Use the form to add or update a task.</p>
+          </div>
+
+          <form id="taskForm" class="task-form" novalidate>
+            <input type="hidden" id="taskId">
+
+            <label class="field">
+              <span>Title</span>
+              <input type="text" id="taskTitle" placeholder="Prepare weekly review" required>
+              <small class="error-message" id="taskTitleError"></small>
+            </label>
+
+            <label class="field">
+              <span>Description</span>
+              <textarea id="taskDescription" rows="4" placeholder="Add helpful details"></textarea>
+            </label>
+
+            <label class="field">
+              <span>Due Date</span>
+              <input type="date" id="taskDueDate">
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Save Task</button>
+              <button type="button" id="cancelEditBtn" class="btn btn-secondary hidden">Cancel Edit</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="card list-card">
+          <div class="toolbar">
+            <div class="search-field">
+              <input type="search" id="searchInput" placeholder="Search tasks by title or description">
+            </div>
+
+            <div class="filter-group" role="tablist" aria-label="Task filter">
+              <button class="filter-btn active" data-filter="all" type="button">All</button>
+              <button class="filter-btn" data-filter="completed" type="button">Completed</button>
+              <button class="filter-btn" data-filter="pending" type="button">Pending</button>
+            </div>
+          </div>
+
+          <div class="drag-hint">Drag and drop tasks to reorder them.</div>
+          <div id="taskList" class="task-list" aria-live="polite"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
